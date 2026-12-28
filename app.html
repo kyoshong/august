@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>August: 스토리 방탈출 앱</title>
+<meta name="description" content="1981년 성탄 전야의 기차, 1992년의 그림일기. 대화로 푸는 3D 스토리 방탈출.">
+<meta name="theme-color" content="#0d0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="August: 스토리 방탈출 앱">
+<meta property="og:description" content="1981년 성탄 전야의 기차, 1992년의 그림일기. 대화로 푸는 3D 스토리 방탈출.">
+<meta property="og:url" content="https://kyoshong.github.io/august/app.html">
+<meta property="og:image" content="https://kyoshong.github.io/august/og.jpg?v=89f25e3a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png?v=6036ab76">
+<link rel="apple-touch-icon" href="icon-180.png?v=7153b458">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=e4266463">
+<style>
+@font-face{font-family:title;src:url(fonts/title.woff?v=e4266463) format('woff');font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;background:#0d0a0a;color:#f4ead4;font-family:title,serif;word-break:keep-all;text-align:center}
+body{min-height:100%;display:flex;flex-direction:column;gap:20px;width:min(100%,460px);margin:auto;padding:calc(max(26px,4.6vh) + env(safe-area-inset-top,0px)) 20px env(safe-area-inset-bottom,0px)}
+h1{font-size:46px;font-weight:400;letter-spacing:.02em;line-height:1}
+header p{font-size:17px;line-height:1.3;color:#b7a988;margin-top:8px}
+.pics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.pics i{aspect-ratio:1;border-radius:14px;background:#1a1413 50% 34%/cover;box-shadow:0 0 0 1px rgba(244,234,212,.14)}.pics i:only-child{aspect-ratio:3/2}
+main{display:grid;gap:4px;margin:auto 0}
+h2{font-size:29px;line-height:1.35;font-weight:400;margin-top:14px}
+main p{font-size:19px;line-height:1.5;color:#d6c8a6}
+.go{margin-top:14px;display:grid;gap:11px;justify-items:center}
+.go a{font-size:19px;line-height:1.2;padding:9px 6px;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+.go .get,.go .then,.go .soon{justify-self:stretch;font-size:23px;line-height:1.2;padding:.76em .55em .72em;text-decoration:none;border-radius:8px}
+.go .get{background:#8c2323;color:#fbf1dc}.go .then,.go .soon{box-shadow:inset 0 0 0 1px #a68c58;color:#e9c98a}
+.qr{width:168px;height:168px;fill:currentColor}
+.both{display:flex;gap:22px}
+footer a{display:inline-block;padding:14px 18px 18px;font-size:18px;line-height:1.2;color:#b7a988;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #e9c98a;outline-offset:3px}
+@media (max-height:480px) and (min-aspect-ratio:6/5){ /* a phone that lies */
+ body{width:min(100%,760px);gap:8px;padding-top:12px}header{display:flex;justify-content:center;align-items:baseline;gap:14px}h1{font-size:30px}header p{margin:0}
+ main{grid-template-columns:1fr 1fr;column-gap:24px}.pics{grid-row:1/9;align-self:center}h2{margin:0;font-size:25px}main p{font-size:17px;line-height:1.35}.go{margin-top:8px;gap:6px}.go .get,.go .then,.go .soon{font-size:19px}footer a{padding:6px 14px 10px}
+}
+</style>
+</head>
+<body>
+<header><h1>August</h1><p>스토리 방탈출</p></header>
+<main>
+<div class="pics"></div>
+<h2>전체 스토리는 앱에서</h2>
+<p id="how"></p>
+<p>광고 X</p>
+<p>모든 스토리 해금 3,300원</p>
+<div class="go"></div>
+</main>
+<footer><a href="./">스토리 목록</a></footer>
+<script>
+// Where the free part of a story ends on the website (src/purchase.js: app.html#christmas), and where the list leads for the rest. G comes from tools/build.mjs
+const G = {"scheme":"august-stories","apple":"6853086512","google":"com.jamaeca.august","out":false,"stories":{"christmas":{"key":"night-without-curfew","free":["dining","sleeper"],"name":"크리스마스"},"summer":{"key":"august-summer-homework","free":["maru"],"name":"여름방학"}},"qr":["31","M1 1h7v1h-7zM9 1h2v1h-2zM12 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM19 1h3v1h-3zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h5v1h-5zM15 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h1v1h-1zM12 3h3v1h-3zM17 3h1v1h-1zM20 3h2v1h-2zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h3v1h-3zM14 4h1v1h-1zM16 4h4v1h-4zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h1v1h-1zM12 5h6v1h-6zM20 5h1v1h-1zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h3v1h-3zM15 6h1v1h-1zM18 6h3v1h-3zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h4v1h-4zM15 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h2v1h-2zM6 9h3v1h-3zM10 9h4v1h-4zM15 9h1v1h-1zM17 9h3v1h-3zM23 9h1v1h-1zM26 9h1v1h-1zM28 9h2v1h-2zM8 10h1v1h-1zM10 10h2v1h-2zM14 10h1v1h-1zM17 10h9v1h-9zM29 10h1v1h-1zM1 11h1v1h-1zM5 11h4v1h-4zM10 11h1v1h-1zM15 11h1v1h-1zM17 11h2v1h-2zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM11 12h4v1h-4zM16 12h1v1h-1zM19 12h3v1h-3zM23 12h1v1h-1zM29 12h1v1h-1zM2 13h4v1h-4zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h3v1h-3zM18 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM26 13h2v1h-2zM2 14h1v1h-1zM4 14h3v1h-3zM12 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM27 14h3v1h-3zM3 15h2v1h-2zM6 15h2v1h-2zM11 15h2v1h-2zM14 15h2v1h-2zM17 15h6v1h-6zM24 15h2v1h-2zM27 15h3v1h-3zM1 16h3v1h-3zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h2v1h-2zM23 16h2v1h-2zM28 16h1v1h-1zM1 17h2v1h-2zM5 17h1v1h-1zM7 17h2v1h-2zM13 17h2v1h-2zM17 17h1v1h-1zM20 17h3v1h-3zM24 17h3v1h-3zM28 17h1v1h-1zM2 18h3v1h-3zM9 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM26 18h3v1h-3zM1 19h1v1h-1zM3 19h2v1h-2zM6 19h3v1h-3zM11 19h2v1h-2zM15 19h4v1h-4zM21 19h1v1h-1zM23 19h3v1h-3zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h2v1h-2zM11 20h2v1h-2zM16 20h1v1h-1zM18 20h3v1h-3zM23 20h3v1h-3zM27 20h1v1h-1zM2 21h8v1h-8zM11 21h1v1h-1zM15 21h1v1h-1zM18 21h10v1h-10zM9 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h5v1h-5zM1 23h7v1h-7zM9 23h1v1h-1zM12 23h1v1h-1zM17 23h2v1h-2zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM28 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h2v1h-2zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM11 25h3v1h-3zM16 25h3v1h-3zM21 25h5v1h-5zM27 25h3v1h-3zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h2v1h-2zM15 26h5v1h-5zM22 26h1v1h-1zM25 26h2v1h-2zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h2v1h-2zM15 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h4v1h-4zM19 29h1v1h-1zM21 29h5v1h-5zM28 29h1v1h-1z"]}, ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua), $ = s => document.querySelector(s);
+const id = Object.hasOwn(G.stories, location.hash.slice(1)) ? location.hash.slice(1) : '', story = G.stories[id]; let ch; try { ch = JSON.parse(localStorage.getItem(story.key)).ch; } catch { /* nothing saved here */ }
+const on = !!ch && ch !== 'end' && !story.free.includes(ch); // the free part is behind them: the app goes on from there
+const apple = `https://apps.apple.com/kr/app/id${G.apple}`, google = `https://play.google.com/store/apps/details?id=${G.google}${on ? '&referrer=' + id : ''}`; // the Android app reads the referrer when it starts for the first time
+const a = (text, to, cls = '') => `<a class="${cls}" href="${to}">${text}</a>`;
+$('.pics').innerHTML = (id ? [id] : Object.keys(G.stories)).map(s => `<i role="img" aria-label="${G.stories[s].name}" style="background-image:url(${s}.jpg)"></i>`).join('');
+if (on) { $('h2').textContent = story.name + ' 이어하기는 앱에서'; $('#how').textContent = '진행 상황 유지'; } else $('#how').textContent = Object.values(G.stories).map(s => s.name).join(', ');
+if (!G.out) $('.go').innerHTML = '<p class="soon">앱 출시 준비 중</p>';
+else if (ios) $('.go').innerHTML = a('App Store에서 받기', apple, 'get') + (on ? a('설치 후 이어하기', `${G.scheme}://${id}`, 'then') : '');
+else if (android) $('.go').innerHTML = a('Google Play에서 받기', google, 'get') + (on ? a('설치 후 이어하기', `intent://${id}#Intent;scheme=${G.scheme};package=${G.google};S.browser_fallback_url=${encodeURIComponent(google)};end`, 'then') : '');
+else { const [n, d] = G.qr; $('.go').innerHTML = `<svg class="qr" viewBox="0 0 ${n} ${n}" role="img" aria-label="QR 코드"><path d="${d}"/></svg><p>휴대폰 카메라로 스캔</p><div class="both">${a('App Store', apple)}${a('Google Play', google)}</div>`; }
+</script>
+</body>
+</html>
