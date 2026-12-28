@@ -6,23 +6,23 @@
 <title>August: 크리스마스</title>
 <link rel="icon" href="../icon-192.png">
 <meta name="description" content="1981년 성탄 전야, 완행열차에서 잠든 두 사람이 낯선 식당칸에서 깨어난다. 대화하며 풀어 가는 크리스마스 방탈출.">
-<link rel="preload" as="script" href="app.js?v=0f136136">
+<link rel="preload" as="script" href="app.js?v=276f95d1">
 <link rel="preload" as="fetch" crossorigin href="packs/dining.bin?v=1ffbe8de">
 <link rel="preload" as="fetch" crossorigin href="packs/dolls.bin?v=1971a3e1">
 <link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=81dce0de">
 <link rel="preload" as="fetch" crossorigin href="packs/elders.bin?v=b45017f9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=b8fbab4a">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=948c8fe4">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=21a250a7">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=5cbd3070">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=07da4b22">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=3f310581">
-<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=b8fbab4a) format('woff');font-display:swap}
-@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=948c8fe4) format('woff');font-display:swap}
-@font-face{font-family:pen;src:url(fonts/pen.woff?v=21a250a7) format('woff');font-display:swap}
-@font-face{font-family:sign;src:url(fonts/sign.woff?v=5cbd3070) format('woff');font-display:swap}
-@font-face{font-family:title;src:url(fonts/title.woff?v=07da4b22) format('woff');font-display:swap}
-@font-face{font-family:plex;src:url(fonts/plex.woff?v=3f310581) format('woff');font-display:swap}
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=0f738862">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=46e8c0bd">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=9938a3e1">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=565b39e9">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=a3ef7600">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=292155ee">
+<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=0f738862) format('woff');font-display:swap}
+@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=46e8c0bd) format('woff');font-display:swap}
+@font-face{font-family:pen;src:url(fonts/pen.woff?v=9938a3e1) format('woff');font-display:swap}
+@font-face{font-family:sign;src:url(fonts/sign.woff?v=565b39e9) format('woff');font-display:swap}
+@font-face{font-family:title;src:url(fonts/title.woff?v=a3ef7600) format('woff');font-display:swap}
+@font-face{font-family:plex;src:url(fonts/plex.woff?v=292155ee) format('woff');font-display:swap}
 :root{--ink:#f4ead4;--dim:#cbbf9f;--brass:#c9a055;--brass2:#e8c987;--red:#a02a2c;--navy:#2c3f63;--panel:#121c17;--paper:#eadcc0;--pen:#2a3350;--safe:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0808;overflow:hidden;touch-action:none;color:var(--ink);font-family:batang,serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
@@ -93,8 +93,6 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .line.far{font-family:pen;font-size:31px;line-height:1.4}
 .next{position:absolute;right:30px;bottom:17px;width:0;height:0;border:7px solid transparent;border-top:9px solid var(--brass2);border-bottom:0;animation:nod 1s infinite}
 @keyframes nod{50%{transform:translateY(4px)}}
-.skip{position:absolute;right:50px;bottom:9px;font:15px/1 title;color:var(--dim);padding:7px;z-index:2}
-.skip:hover{color:var(--brass2)}
 .picks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .picks button{font:20px/1.2 title;padding:13px 22px 11px;border:1px solid var(--brass);border-radius:4px;background:rgba(201,160,85,.1)}
 .picks button:hover{background:var(--brass);color:#17110a}
@@ -216,6 +214,6 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 <div id="ui"></div>
 <div class="load"><svg viewBox="30 40 140 100" aria-hidden="true"><path d="M100 92c-14-34-62-38-62-4 0 26 34 30 56 24v14h12v-14c22 6 56 2 56-24 0-34-48-30-62 4zM52 90c0-16 26-14 36 6-14 6-36 6-36-6zm96 0c0 12-22 12-36 6 10-20 36-22 36-6z" fill="#d7ab57"/><circle cx="100" cy="104" r="11" fill="#f0d08c"/></svg><span>태엽을 찾는 중<small>첫 실행 몇 초 소요</small></span></div>
 <script>PACKS={"dining":"packs/dining.bin?v=1ffbe8de","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","outside":"packs/outside.bin?v=81dce0de","sleeper":"packs/sleeper.bin?v=b4d7c339"}</script>
-<script src="app.js?v=0f136136"></script>
+<script src="app.js?v=276f95d1"></script>
 </body>
 </html>
