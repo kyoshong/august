@@ -203,6 +203,12 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 @media (max-height:520px){.policy{left:var(--sl);transform:none}.carry{position:absolute;right:var(--sr);bottom:var(--safe)}.sheet{padding:14px 3vw 70px}.paper{font-size:25px;padding:22px 34px}.paper.shaky{font-size:26px}.diary{font-size:23px;line-height:1.36}.diary h3{font-size:28px}.paper.small{padding:20px 30px}.test{font-size:25px}.test label{margin:5px 0}.test button.blank{font-size:24px;padding:5px 14px 4px}.test .go{margin-top:8px;padding:11px 20px 9px}.log{max-height:calc(100vh - 96px);padding:18px 26px}.close{bottom:calc(12px + var(--safe));padding:11px 24px 9px}.sheet.show{padding-top:14px}.memo{top:12px;font-size:22px;padding:10px 24px 9px}.item{width:52px;height:52px}.item img{width:44px;height:44px}.foot{bottom:calc(8px + var(--safe))}.back{height:44px}.back:before{width:40px;height:22px}.talk{min-height:104px;padding:24px 32px 14px}.line{font-size:18px;line-height:1.5}.title h1{font-size:42px}.wind{width:104px;height:104px}.title{padding-top:20px}}
 @media (max-height:520px) and (orientation:landscape){.foot{flex-direction:row;gap:14px}}
 @media (prefers-reduced-motion:reduce){.hot i,.next,.load svg{animation:none}.talkbox,.paper,.memo{animation:none}}
+
+/* added to each story's own style: the menu at the top has one entry more here (src/purchase.js), so the entries stand closer; only the longest name of a place needs two lines on a narrow phone */
+@media (max-width:480px){.menu{gap:0}.menu button{padding-left:7px;padding-right:7px}}
+@media (max-width:400px){.menu button{padding-left:5px;padding-right:5px}}
+@media (max-width:350px){.menu button{font-size:15px;padding-left:4px;padding-right:4px}.top{padding-left:4px;padding-right:4px}.top .plate{font-size:14px;padding-left:9px;padding-right:9px}html[lang=en] .top .plate{font-size:12px;padding-left:8px;padding-right:8px}}
+@media (max-height:520px) and (orientation:landscape){.top{padding-top:calc(4px + var(--st))}.memo{top:59px}} /* under the menu, not beside it */
 </style>
 </head>
 <body>

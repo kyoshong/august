@@ -199,6 +199,12 @@ button:focus-visible{outline:3px solid #f2b632;outline-offset:3px}
 .flip i:last-child{font-family:kid;color:#ffd05a;font-size:1.12em;line-height:.9;clip-path:inset(-10% 100% -10% 0)}
 .end.done .flip i:first-child{opacity:0;transition:opacity .7s}
 .end.done .flip i:last-child{clip-path:inset(-10% -6% -10% -6%);transition:clip-path .9s .5s linear}
+
+/* added to each story's own style: the menu at the top has one entry more here (src/purchase.js), so the entries stand closer; only the longest name of a place needs two lines on a narrow phone */
+@media (max-width:480px){.menu{gap:0}.menu button{padding-left:7px;padding-right:7px}}
+@media (max-width:400px){.menu button{padding-left:5px;padding-right:5px}}
+@media (max-width:350px){.menu button{font-size:15px;padding-left:4px;padding-right:4px}.top{padding-left:4px;padding-right:4px}.top .plate{font-size:14px;padding-left:9px;padding-right:9px}html[lang=en] .top .plate{font-size:12px;padding-left:8px;padding-right:8px}}
+@media (max-height:520px) and (orientation:landscape){.top{padding-top:calc(4px + var(--st))}.memo{top:59px}} /* under the menu, not beside it */
 </style>
 </head>
 <body>
