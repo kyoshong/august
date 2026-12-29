@@ -9,6 +9,27 @@ Song Myung: Copyright 2018 The SongMyung Project Authors
 Gaegu: Copyright 2018 The Gaegu Project Authors
 IBM Plex Sans KR: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
+In the other languages also:
+
+Shippori Mincho: Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
+Zen Kurenaido: Copyright 2021 The Zen Kurenaido Project Authors (https://github.com/googlefonts/zen-kurenaido)
+Zen Maru Gothic: Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)
+Zen Antique: Copyright 2021 The Zen Antique Project Authors (https://github.com/googlefonts/zen-antique)
+LXGW WenKai TC: Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+Iansui: Copyright 2022 The Iansui Project Authors (https://github.com/ButTaiwan/iansui).
+LXGW Marker Gothic: Copyright 2024 The LXGW Marker Gothic Project Authors (https://github.com/lxgw/LxgwMarkerGothic)
+Noto Serif TC: Copyright 2012 Google Inc. All Rights Reserved.
+Noto Sans TC: Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+Trirong: Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+Sriracha: Copyright (c) 2015, Cadson Demak (info@cadsondemak.com), Copyright (c) 2014, Pablo Impallari (www.impallari.com|impallari@gmail.com)
+Kanit: Copyright 2020 The Kanit Project Authors (https://github.com/cadsondemak/kanit)
+Chonburi: Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
+IBM Plex Sans, IBM Plex Sans JP, IBM Plex Sans Thai: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+Yusei Magic: Copyright 2020 The Yusei Magic Project Authors (https://github.com/tanukifont/YuseiMagic)
+Huninn: Copyright 2025 The Huninn Project Authors (https://github.com/justfont/Huninn)
+Mali: Copyright 2018 The Mali Project Authors (https://github.com/cadsondemak/Mali)
+August Pen, August Sign, August Kid and August Title: Nanum Pen Script, Do Hyeon, Gaegu and Song Myung (see above) with accents added for these languages. As the license asks, they have names of their own.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL

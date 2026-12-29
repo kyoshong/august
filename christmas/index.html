@@ -6,23 +6,23 @@
 <title>August: 크리스마스</title>
 <link rel="icon" href="../icon-192.png">
 <meta name="description" content="1981년 성탄 전야, 완행열차에서 잠든 두 사람이 낯선 식당칸에서 깨어난다. 대화하며 풀어 가는 크리스마스 방탈출.">
-<link rel="preload" as="script" href="app.js?v=276f95d1">
+<link rel="preload" as="script" href="app.js?v=f20a6945">
 <link rel="preload" as="fetch" crossorigin href="packs/dining.bin?v=1ffbe8de">
 <link rel="preload" as="fetch" crossorigin href="packs/dolls.bin?v=1971a3e1">
 <link rel="preload" as="fetch" crossorigin href="packs/outside.bin?v=81dce0de">
 <link rel="preload" as="fetch" crossorigin href="packs/elders.bin?v=b45017f9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batang.woff?v=0f738862">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/batangB.woff?v=46e8c0bd">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/pen.woff?v=9938a3e1">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/sign.woff?v=565b39e9">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/title.woff?v=a3ef7600">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/plex.woff?v=292155ee">
-<style>@font-face{font-family:batang;src:url(fonts/batang.woff?v=0f738862) format('woff');font-display:swap}
-@font-face{font-family:batangB;src:url(fonts/batangB.woff?v=46e8c0bd) format('woff');font-display:swap}
-@font-face{font-family:pen;src:url(fonts/pen.woff?v=9938a3e1) format('woff');font-display:swap}
-@font-face{font-family:sign;src:url(fonts/sign.woff?v=565b39e9) format('woff');font-display:swap}
-@font-face{font-family:title;src:url(fonts/title.woff?v=a3ef7600) format('woff');font-display:swap}
-@font-face{font-family:plex;src:url(fonts/plex.woff?v=292155ee) format('woff');font-display:swap}
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/batang.woff?v=96750254">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/batangB.woff?v=58cf49db">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/pen.woff?v=8490091b">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/sign.woff?v=0f60eb3e">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/title.woff?v=5f8df349">
+<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/plex.woff?v=a20fcdc3">
+<style>@font-face{font-family:batang;src:url(fonts/ko/batang.woff?v=96750254) format('woff');font-display:swap}
+@font-face{font-family:batangB;src:url(fonts/ko/batangB.woff?v=58cf49db) format('woff');font-display:swap}
+@font-face{font-family:pen;src:url(fonts/ko/pen.woff?v=8490091b) format('woff');font-display:swap}
+@font-face{font-family:sign;src:url(fonts/ko/sign.woff?v=0f60eb3e) format('woff');font-display:swap}
+@font-face{font-family:title;src:url(fonts/ko/title.woff?v=5f8df349) format('woff');font-display:swap}
+@font-face{font-family:plex;src:url(fonts/ko/plex.woff?v=a20fcdc3) format('woff');font-display:swap}
 :root{--ink:#f4ead4;--dim:#cbbf9f;--brass:#c9a055;--brass2:#e8c987;--red:#a02a2c;--navy:#2c3f63;--panel:#121c17;--paper:#eadcc0;--pen:#2a3350;--safe:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b0808;overflow:hidden;touch-action:none;color:var(--ink);font-family:batang,serif;word-break:keep-all;-webkit-user-select:none;user-select:none}
@@ -55,8 +55,8 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .hot.chat i:before{inset:auto;left:9px;top:11px;width:16px;height:4px;clip-path:none;background:radial-gradient(circle,#4a2a18 1.7px,transparent 2px) 0 0/6px 4px;transform:none}
 .hot.chat i:after{inset:auto;left:14px;top:23px;width:8px;height:6px;clip-path:polygon(0 0,100% 0,50% 100%);transform:none;background:#f6ecd6}
 .hot.chat:hover i{transform:scale(1.12)}
-.hot span{position:absolute;top:calc(50% + 15px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:17px/1 title;color:var(--ink);background:rgba(18,28,23,.92);border:1px solid rgba(201,160,85,.75);padding:7px 11px 6px;border-radius:3px;opacity:0;transition:.16s;pointer-events:none}
-.hot:hover span,.hot:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.hot span{position:absolute;top:calc(50% + 15px);left:50%;transform:translate(calc(-50% + var(--x,0px)),-4px);white-space:nowrap;font:17px/1 title;color:var(--ink);background:rgba(18,28,23,.92);border:1px solid rgba(201,160,85,.75);padding:7px 11px 6px;border-radius:3px;opacity:0;transition:.16s;pointer-events:none}
+.hot:hover span,.hot:focus-visible span{opacity:1;transform:translate(calc(-50% + var(--x,0px)),0)}
 .hot:hover i{animation:none;transform:scale(1.35)}
 .hot.big i{width:33px;height:33px}
 .hot.quiet i{display:none}
@@ -72,7 +72,7 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .item img{width:58px;height:58px;display:block;pointer-events:none}
 .item:hover{border-color:var(--brass)}
 .item.on{border-color:var(--brass2);background:radial-gradient(circle at 50% 42%,#8a6236,#4a3018 80%);transform:translateY(-7px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
-.item span{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font:16px/1 title;background:rgba(18,28,23,.94);border:1px solid rgba(201,160,85,.75);padding:7px 10px 6px;border-radius:3px;opacity:0;transition:.15s;pointer-events:none}
+.item span{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(calc(-50% + var(--x,0px)));white-space:nowrap;font:16px/1 title;background:rgba(18,28,23,.94);border:1px solid rgba(201,160,85,.75);padding:7px 10px 6px;border-radius:3px;opacity:0;transition:.15s;pointer-events:none}
 .item:hover span,.item.on span{opacity:1}
 .back{width:80px;height:54px;display:grid;place-items:center;filter:drop-shadow(0 0 1.5px rgba(20,8,2,.95)) drop-shadow(0 2px 7px rgba(0,0,0,.65))}
 .back:before{content:"";width:46px;height:25px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%);transition:.16s}
@@ -106,7 +106,7 @@ button:focus-visible{outline:2px solid var(--brass2);outline-offset:3px}
 .paper.shaky{font-size:36px;color:#2d2b3c;transform:rotate(1.4deg)}
 .paper.small{padding:30px 38px}
 .diary{font-size:32px;line-height:1.42;color:var(--pen)}.diary h3{font:42px/1.2 pen;margin:0 0 .5em;text-align:center}.diary p{margin:0 0 .55em}
-html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[lang=en] .diary{font-size:29px;line-height:1.36}
+html:not([lang=ko]) .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html:not([lang=ko]) .diary{font-size:29px;line-height:1.36}
 .paper .dot{border-top:1px dashed rgba(60,40,20,.4);margin:14px 0}
 .close{position:fixed;left:50%;bottom:calc(24px + var(--safe));transform:translateX(-50%);font:19px/1 title;padding:13px 26px 11px;background:rgba(18,28,23,.95);border:1px solid var(--brass);border-radius:4px;white-space:nowrap}
 .close:hover{color:var(--brass2)}
@@ -114,6 +114,7 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .ticket .t1{display:flex;justify-content:space-between;padding:16px 24px 8px;border-bottom:1px solid rgba(80,30,20,.45)}
 .ticket .t2{display:flex;justify-content:center;align-items:center;gap:24px;font:46px/1 title;padding:22px 10px 14px}
 .ticket .t2 em{font:28px/1 batangB}
+html:not([lang=ko],[lang=en]) .ticket .t1{gap:16px}html:not([lang=ko],[lang=en]) .ticket .t1 :last-child{white-space:nowrap}html:not([lang=ko],[lang=en],[lang=ja],[lang=zh-Hant],[lang=th]) .ticket .t2{font-size:39px;gap:18px}
 .ticket .t3{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:6px 14px 18px;gap:6px}
 .ticket .t3 b{display:block;font:25px/1.3 title}
 .ticket:after{content:"";position:absolute;right:-1px;top:50%;width:18px;height:22px;background:#33261c;clip-path:polygon(100% 0,0 0,55% 50%,0 100%,100% 100%);transform:translateY(-50%);opacity:.75}
@@ -138,11 +139,11 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 
 /* where the free part of the phone apps ends (src/purchase.js) */
 .sell{text-align:center;text-wrap:balance}.paper.sell,.paper.ask{font-family:title}.sell h2{font:inherit;font-size:1.25em;margin:0 0 .2em}.sell p,.ask p{font-size:.84em}
-.sell .buy{font:22px/1.2 title;padding:16px 24px 14px;white-space:nowrap;margin-top:6px;border-radius:4px;background:#7c2522;color:#fff1d8;box-shadow:0 3px 10px rgba(60,20,10,.35)}.sell .buy b{font-weight:400;margin-left:12px;color:#f0cf8f}.sell .buy:hover{background:#93302b}
+.sell .buy,.sell .ad{display:block;width:100%;font:22px/1.2 title;padding:16px 14px 14px;margin-top:6px;border-radius:4px;background:#7c2522;color:#fff1d8;box-shadow:0 3px 10px rgba(60,20,10,.35)}.sell .buy b{display:inline-block;font-weight:400;margin-left:8px;color:#f0cf8f}.sell .buy:hover,.sell .ad:hover{background:#93302b}.sell .ad+.buy{margin-top:11px;background:#e9d3a3;color:#5a231b;box-shadow:0 0 0 1px #a9834a inset}.sell .ad+.buy b{color:#8a2a22}.sell .no{margin:8px 0 0;font:16px/1.3 title;color:#6b563a}
 .sell .says:empty{display:none}.sell .says{font:16px/1.45 title;color:#8a2a22;margin:12px 0 0;min-height:1.45em}
 .sell .more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin-top:2px;white-space:nowrap}.sell .more button{font:18px/1.2 title;padding:13px 4px;color:#5d4a33;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .sell.wait button{opacity:.45;pointer-events:none}
-@media(max-width:350px){.sell .buy{font-size:21px;padding-left:14px;padding-right:14px}}
+@media(max-width:400px){.sell .buy,.sell .ad{font-size:20px}.paper.sell{padding-left:22px;padding-right:22px}}
 
 /* chapter card, title, end */
 .card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none!important;animation:fade .8s}
@@ -167,6 +168,7 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .windlab{font:21px/1.4 title;text-align:center;text-shadow:0 1px 8px #000;margin-top:6px}
 .windlab small{display:block;font:16px/1.5 title;color:#d9cba9}
 .carry{padding:12px 16px 9px;font:17px/1.2 title;color:var(--brass2);text-shadow:0 1px 8px #000;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;white-space:nowrap}
+.choice{padding:12px 16px 8px;font:14px/1.2 title;color:#cbbf9f;text-shadow:0 1px 8px #000;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .ask{text-align:center}.ask .picks{display:grid;min-width:210px}
 .ask .picks button{color:#4a2a18;border-color:#8a6a3a}
 .ask .picks button:hover{color:#17110a}
@@ -191,22 +193,52 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 .talk:focus{outline:none}
 
 @media (max-width:720px){
- .top{padding:10px 8px}.plate{font-size:17px;padding:8px 14px 6px}html[lang=en] .top .plate{font-size:14px;letter-spacing:.02em;padding:8px 12px 6px}html[lang=en] .top .plate b{margin-left:7px}.menu button{font-size:16px;padding:12px 9px}
+ .top{padding:10px 8px}.plate{font-size:17px;padding:8px 14px 6px}html:not([lang=ko]) .top .plate{font-size:14px;letter-spacing:.02em;padding:8px 12px 6px}html:not([lang=ko]) .top .plate b{margin-left:7px}.menu button{font-size:16px;padding:12px 9px}
  .talk{padding:28px 22px 22px;min-height:136px;--c:9px}.line{font-size:18.5px;line-height:1.66}.line.far{font-size:26px}.line.side{font-size:17px}.name{font-size:18px}.name.him,.name.etc{left:22px}.name.her{right:22px}
  .paper{font-size:27px;padding:32px 26px}.paper.shaky{font-size:29px}.diary{font-size:26px}.diary h3{font-size:34px}.ticket{padding:0}.ticket .t2{font-size:34px}.ticket .t3 b{font-size:19px}.test{font-size:27px;padding:26px 22px}.test button.blank{font-size:26px;min-width:120px}
+ html:not([lang=ko],[lang=en],[lang=th],[lang=zh-Hant]) .diary{font-size:23px;line-height:1.34}html:not([lang=ko],[lang=ja],[lang=zh-Hant]) .ticket .t2{font-size:clamp(20px,6.7vw,34px);gap:14px}html:not([lang=ko],[lang=en],[lang=ja],[lang=zh-Hant]) .ticket{font-size:15px}
  .item{width:56px;height:56px}.item img{width:48px;height:48px}.back:before{width:40px;height:22px}.tray{gap:4px;padding:5px;flex-wrap:wrap;justify-content:center;max-width:100%}.foot{gap:4px;padding:0 6px;flex-direction:column}
  .show img,.sheet>img{height:auto;width:92vw}
  .memo{font-size:24px;top:74px;width:88vw}.card .big{font-size:40px}.wind{width:140px;height:140px}.words button,.slots button{font-size:25px;padding:11px 13px 9px}.slots i{width:58px;height:38px}.end{font-size:18px}.end .to{font-size:28px}
 }
-@media (max-height:520px){.policy{left:var(--sl);transform:none}.carry{position:absolute;right:var(--sr);bottom:var(--safe)}.sheet{padding:14px 3vw 70px}.paper{font-size:25px;padding:22px 34px}.paper.shaky{font-size:26px}.diary{font-size:23px;line-height:1.36}.diary h3{font-size:28px}.paper.small{padding:20px 30px}.test{font-size:25px}.test label{margin:5px 0}.test button.blank{font-size:24px;padding:5px 14px 4px}.test .go{margin-top:8px;padding:11px 20px 9px}.log{max-height:calc(100vh - 96px);padding:18px 26px}.close{bottom:calc(12px + var(--safe));padding:11px 24px 9px}.sheet.show{padding-top:14px}.memo{top:12px;font-size:22px;padding:10px 24px 9px}.item{width:52px;height:52px}.item img{width:44px;height:44px}.foot{bottom:calc(8px + var(--safe))}.back{height:44px}.back:before{width:40px;height:22px}.talk{min-height:104px;padding:24px 32px 14px}.line{font-size:18px;line-height:1.5}.title h1{font-size:42px}.wind{width:104px;height:104px}.title{padding-top:20px}}
+@media (max-height:520px){.policy{left:var(--sl);transform:none}.carry,.choice{position:absolute;right:var(--sr);bottom:var(--safe)}.choice+.carry{bottom:calc(var(--safe) + 36px)}.sheet{padding:14px 3vw 70px}.paper{font-size:25px;padding:22px 34px}.paper.shaky{font-size:26px}.diary{font-size:23px;line-height:1.36}.diary h3{font-size:28px}.paper.small{padding:20px 30px}.test{font-size:25px}.test label{margin:5px 0}.test button.blank{font-size:24px;padding:5px 14px 4px}.test .go{margin-top:8px;padding:11px 20px 9px}.log{max-height:calc(100vh - 96px);padding:18px 26px}.close{bottom:calc(12px + var(--safe));padding:11px 24px 9px}.sheet.show{padding-top:14px}.memo{top:12px;font-size:22px;padding:10px 24px 9px}.item{width:52px;height:52px}.item img{width:44px;height:44px}.foot{bottom:calc(8px + var(--safe))}.back{height:44px}.back:before{width:40px;height:22px}.talk{min-height:104px;padding:24px 32px 14px}.line{font-size:18px;line-height:1.5}.title h1{font-size:42px}.wind{width:104px;height:104px}.title{padding-top:20px}}
+@media (max-height:520px){html:not([lang=ko],[lang=en]) .diary{font-size:20px;line-height:1.32}}
+@media (max-width:374px){html[lang=en] .ticket{font-size:15px}}@media (max-width:350px){html[lang=ja] .ticket{font-size:17px}} /* the ticket was wider than these phones */
 @media (max-height:520px) and (orientation:landscape){.foot{flex-direction:row;gap:14px}}
+@media (max-height:380px) and (orientation:landscape){.title{padding-top:12px}.wind{width:92px;height:92px}}@media (max-height:600px) and (orientation:portrait){.wind{width:116px;height:116px}} /* the smallest phones: room for the banner and all lines */
 @media (prefers-reduced-motion:reduce){.hot i,.next,.load svg{animation:none}.talkbox,.paper,.memo{animation:none}}
+
+/* the button with the globe and the list of the languages (src/langs.js) */
+.globe{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.globe svg{width:1.2em;height:1.2em;margin-top:-.12em;flex:none}.globe span{font-family:names,title,serif}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:9px;width:min(460px,92vw)}
+.langs button{font:19px/1.15 names,title,serif;min-height:50px;padding:8px 6px;color:#f4ead4;background:rgba(18,14,12,.94);border:1px solid rgba(201,160,85,.6);border-radius:5px;text-align:center}
+.langs button:hover,.langs button[aria-current]{color:#17110a;background:#d9b46a;border-color:#d9b46a}
+@media(max-height:520px){.langs{width:min(620px,92vw);grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.langs button{min-height:44px;font-size:17px;padding:5px}}
+
+::highlight(rest){color:transparent}/* what is still to come of a line that is being typed (typer in src/lang.js) */
+html:is([lang=ko],[lang=en]) .line{text-wrap:wrap}/* the rows of 1.0: there the hidden rest of the line had kept "pretty" from working */
+
+/* the other languages: how lines break, and room for texts that are longer than the Korean ones they were measured for */
+html:not([lang=ko]),html:not([lang=ko]) body{word-break:normal;overflow-wrap:break-word}
+html[lang=ja],html[lang=zh-Hant]{line-break:strict}html[lang=ja] :is(.line,.paper,.memo,.end){word-break:auto-phrase}
+html:not([lang=ko],[lang=en]) :is(.hot span,.item span){white-space:normal;width:max-content;max-width:min(260px,calc(100vw - 12px));text-align:center;text-wrap:balance;line-height:1.2}
+html:not([lang=ko],[lang=en]) .top .plate{flex:0 9999999 auto;min-width:min-content;line-height:1.15;border-radius:18px}html:not([lang=ko],[lang=en]) .menu{flex-wrap:wrap;justify-content:flex-end}/* the plate gives way first, but no word of it breaks */
+html:not([lang=ko],[lang=en]) .card .big{max-width:92vw;text-align:center;text-wrap:balance;line-height:1.12}html[lang=en] .card .big{text-align:center}
+html:not([lang=ko],[lang=en]) :is(.memo,.end .big,.end p,.title h1){text-wrap:balance}html:not([lang=ko],[lang=en]) .log{text-wrap:pretty}html:not([lang=ko],[lang=en]) .log div{grid-template-columns:76px 1fr}html:not([lang=ko],[lang=en]) .sell .buy{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}html:not([lang=ko],[lang=en]) .sell .buy b{margin-left:0}
+html:not([lang=ko],[lang=en]) .flip{justify-items:center}html:not([lang=ko],[lang=en]) .close{max-width:92vw}html:not([lang=ko],[lang=en]) .picks button{text-wrap:balance}
+html[lang=th] :is(.hot span,.item span,.picks button,.sell .buy,.sell .ad,.card .big,.windlab,.top .plate,.title h1){line-height:1.4}html[lang=th] :is(.plate,.menu button,.name){letter-spacing:0}
+@media(max-height:520px){html:not([lang=ko],[lang=en]) .end{line-height:1.6}html:not([lang=ko],[lang=en]) .end .big{font-size:clamp(34px,12vh,60px)}}@media(max-height:620px) and (max-width:400px){html:not([lang=ko],[lang=en]) .end{line-height:1.6}html:not([lang=ko],[lang=en]) .end .big{font-size:36px}}
+@media(max-width:720px){:where(html:not([lang=ko],[lang=en])) .menu button{padding-left:7px;padding-right:7px}html:not([lang=ko],[lang=en]) .item span{max-width:calc(50vw - 34px)}/* beside the arrow back */}
+@media(max-width:374px){html:not([lang=ko],[lang=en]) .item span{font-size:15px}html:is([lang=pt-BR],[lang=id]) .title .globe span{display:none}}/* these two names are long: they would lie on the button on the left */
+@media(max-height:340px){html[lang=en] .carry{font-size:14px}}/* the lowest phones: it would lie on the words under the button in the middle */
 
 /* added to each story's own style: the menu at the top has one entry more here (src/purchase.js), so the entries stand closer; only the longest name of a place needs two lines on a narrow phone */
 @media (max-width:480px){.menu{gap:0}.menu button{padding-left:7px;padding-right:7px}}
 @media (max-width:400px){.menu button{padding-left:5px;padding-right:5px}}
-@media (max-width:350px){.menu button{font-size:15px;padding-left:4px;padding-right:4px}.top{padding-left:4px;padding-right:4px}.top .plate{font-size:14px;padding-left:9px;padding-right:9px}html[lang=en] .top .plate{font-size:12px;padding-left:8px;padding-right:8px}}
+@media (max-width:350px){.menu button{font-size:15px;padding-left:4px;padding-right:4px}.top{padding-left:4px;padding-right:4px}.top .plate{font-size:14px;padding-left:9px;padding-right:9px}html:not([lang=ko]) .top .plate{font-size:12px;padding-left:8px;padding-right:8px}}
 @media (max-height:520px) and (orientation:landscape){.top{padding-top:calc(4px + var(--st))}.memo{top:59px}} /* under the menu, not beside it */
+@media (max-height:620px){.end{grid-template-columns:auto auto}.end>:not(button){grid-column:1/-1}.end button{justify-self:end}.end button+button{justify-self:start}} /* two buttons here: on a low screen side by side */
+@media (max-height:620px) and (max-width:340px){.end button{font-size:18px;padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body>
@@ -214,6 +246,6 @@ html[lang=en] .paper:not(.ticket,.small,.test){max-width:min(660px,92vw)}html[la
 <div id="ui"></div>
 <div class="load"><svg viewBox="30 40 140 100" aria-hidden="true"><path d="M100 92c-14-34-62-38-62-4 0 26 34 30 56 24v14h12v-14c22 6 56 2 56-24 0-34-48-30-62 4zM52 90c0-16 26-14 36 6-14 6-36 6-36-6zm96 0c0 12-22 12-36 6 10-20 36-22 36-6z" fill="#d7ab57"/><circle cx="100" cy="104" r="11" fill="#f0d08c"/></svg><span>태엽을 찾는 중<small>첫 실행 몇 초 소요</small></span></div>
 <script>PACKS={"dining":"packs/dining.bin?v=1ffbe8de","dolls":"packs/dolls.bin?v=1971a3e1","elders":"packs/elders.bin?v=b45017f9","outside":"packs/outside.bin?v=81dce0de","sleeper":"packs/sleeper.bin?v=b4d7c339"}</script>
-<script src="app.js?v=276f95d1"></script>
+<script src="app.js?v=f20a6945"></script>
 </body>
 </html>
