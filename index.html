@@ -2,113 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>August: 스토리 방탈출</title>
-<meta name="description" content="1981년 성탄 전야의 기차부터 2018년 전화번호 안내실까지, 스토리 8편. 대화로 푸는 3D 스토리 방탈출.">
-<meta name="theme-color" content="#0d0a0a">
-<meta property="og:type" content="website">
-<meta property="og:title" content="August: 스토리 방탈출">
-<meta property="og:description" content="1981년 성탄 전야의 기차부터 2018년 전화번호 안내실까지, 스토리 8편. 대화로 푸는 3D 스토리 방탈출.">
-<meta property="og:url" content="https://kyoshong.github.io/august/">
-<meta property="og:image" content="https://kyoshong.github.io/august/og.jpg?v=22c5721b">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-192.png?v=6036ab76">
-<link rel="apple-touch-icon" href="icon-180.png?v=7153b458">
-<link rel="preload" as="font" type="font/woff" crossorigin href="fonts/ko/title.woff?v=c04f70fe">
-<style>@font-face{font-family:title;src:url(fonts/ko/title.woff?v=c04f70fe) format('woff');font-display:swap}
-
-:root{--st:env(safe-area-inset-top,0px);--safe:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-html{height:100%;overflow:hidden;background:#0d0a0a;color:#f4ead4;font-family:title,serif;word-break:keep-all;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:none;text-size-adjust:none}
-body{height:calc(100% - var(--safe));overflow:hidden auto;overscroll-behavior:none;display:flex;flex-direction:column;gap:14px;width:min(100%,940px);margin:auto;padding:calc(max(30px,4.6vh) + var(--st)) calc(20px + var(--sr)) 0 calc(20px + var(--sl));animation:come .5s}
-body.gone{opacity:0;transition:opacity .2s}
-@keyframes come{from{opacity:0}}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #e9c98a;outline-offset:3px}
-header{text-align:center;margin-bottom:6px}
-h1{font-size:clamp(44px,7vw,68px);font-weight:400;letter-spacing:.02em;line-height:1}
-header p{font-size:clamp(16px,2.3vw,21px);line-height:1.3;color:#b7a988;margin-top:8px}
-main{flex:1;display:grid;gap:14px;grid-auto-rows:minmax(64px,1fr)}
-main.many{min-height:170px;overflow:hidden auto;overscroll-behavior:contain;grid-auto-rows:minmax(112px,1fr);padding:4px;margin:-4px;scrollbar-width:none} /* more than three (src/home.js): only the list moves */
-main.many::-webkit-scrollbar{display:none}main.many.below{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
-.story{position:relative;display:block;border-radius:14px;overflow:hidden;background:#1a1413 50% 34%/cover;box-shadow:0 0 0 1px rgba(244,234,212,.14);color:inherit;text-decoration:none}
-.story:before{content:"";position:absolute;inset:0;background:inherit}
-.story:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,6,6,0) 38%,rgba(8,6,6,.88))}
-@media (max-aspect-ratio:1/1){.story:before{right:-25%}} /* one above the other: the faces stand beside the name, not behind it */
-.story div{position:absolute;z-index:1;left:18px;right:18px;bottom:15px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.story b{font-weight:400;font-size:clamp(27px,3.6vw,38px);line-height:1.15}
-.story small{display:block;font-size:clamp(15px,2vw,19px);line-height:1.3;color:#d6c8a6}
-.story span{font-size:clamp(17px,2.2vw,21px);line-height:1.3;color:#e9c98a;white-space:nowrap}
-.story:active{transform:scale(.985)}
-footer{text-align:center}
-.buy{display:block;width:min(100%,520px);margin:4px auto 0;border-radius:8px;background:#8c2323;color:#fbf1dc;font-size:clamp(22px,2.7vw,27px);line-height:1.2;padding:.76em .55em .72em;text-decoration:none}
-.buy b{font-weight:400;margin-left:9px;color:#f3d79c;white-space:nowrap}
-.wait .buy,.wait .restore{opacity:.45;pointer-events:none}
-.more{display:flex;justify-content:center;align-items:center;gap:9px;font-size:clamp(16px,2vw,20px);line-height:1.2;color:#b7a988}
-.more button{padding:13px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.says{font-size:16px;line-height:1.3;color:#e9c98a;min-height:1.3em}.says:empty{display:none}
-.policy{display:inline-block;padding:9px 14px 12px;font-size:clamp(14px,1.7vw,17px);line-height:1.2;color:#a2957a;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.lang{position:absolute;top:calc(10px + var(--st));right:calc(10px + var(--sr));padding:12px 14px;font-size:clamp(16px,2vw,19px);line-height:1;color:#cbbf9f}
-@media (min-aspect-ratio:1/1){ /* side by side */
- body{width:min(100%,1180px)}main{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}main,main.many{grid-auto-rows:minmax(180px,1fr)}.story div{flex-direction:column;align-items:flex-start;gap:4px}
-}
-@media (max-height:820px) and (max-aspect-ratio:1/1){ /* a small phone: all of it above the banner */
- body{gap:10px;padding-top:calc(14px + var(--st))}header{margin:0}h1{font-size:40px}header p{margin-top:4px}main{gap:10px}.buy{margin:0 auto;padding:.6em .55em .56em}.more button{padding:9px 0}.policy{padding:6px 14px 8px}
-}
-@media (max-width:340px){.story div{left:14px;right:14px;gap:8px}.story b{font-size:24px}.story small{font-size:14px}.story span{font-size:15px}}
-@media (max-height:560px) and (min-aspect-ratio:1/1){ /* a phone that lies */
- body{gap:8px;padding-top:calc(12px + var(--st));height:calc(100% - max(10px,var(--safe)))}header{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:0}h1{font-size:32px}header p{margin:0}
- main,main.many{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);grid-auto-rows:minmax(0,1fr)}main.many{min-height:0;overflow:auto hidden;grid-auto-columns:minmax(215px,1fr)}main.many.below{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
- .story div{left:14px;right:14px;bottom:11px;gap:2px}.story b{font-size:23px}.story small{font-size:14px}.story span{font-size:16px}
- footer,.shop{display:flex;justify-content:center;align-items:center;gap:18px}.buy{width:auto;margin:0;padding:11px 22px 10px;font-size:19px}.more{font-size:15px}.says{font-size:15px}.policy{padding:14px 0}
-}
-/* the button with the globe and the list of the languages (src/langs.js) */
-.globe{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.globe svg{width:1.2em;height:1.2em;margin-top:-.12em;flex:none}.globe span{font-family:names,title,serif}
-.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:9px;width:min(460px,92vw)}
-.langs button{font:19px/1.15 names,title,serif;min-height:50px;padding:8px 6px;color:#f4ead4;background:rgba(18,14,12,.94);border:1px solid rgba(201,160,85,.6);border-radius:5px;text-align:center}
-.langs button:hover,.langs button[aria-current]{color:#17110a;background:#d9b46a;border-color:#d9b46a}
-@media(max-height:520px){.langs{width:min(620px,92vw);grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.langs button{min-height:44px;font-size:17px;padding:5px}}
-
-::highlight(rest){color:transparent}/* what is still to come of a line that is being typed (typer in src/lang.js) */
-html:is([lang=ko],[lang=en]) .line{text-wrap:wrap}/* the rows of 1.0: there the hidden rest of the line had kept "pretty" from working */
-
-/* the other languages: how lines break, and room for texts that are longer than the Korean ones they were measured for */
-html:not([lang=ko]),html:not([lang=ko]) body{word-break:normal;overflow-wrap:break-word}
-html[lang=ja],html[lang=zh-Hant]{line-break:strict}html[lang=ja] :is(.line,.paper,.memo,.end){word-break:auto-phrase}
-html:not([lang=ko],[lang=en]) :is(.hot span,.item span){white-space:normal;width:max-content;max-width:min(260px,calc(100vw - 12px));text-align:center;text-wrap:balance;line-height:1.2}
-html:not([lang=ko],[lang=en]) .top .plate{flex:0 9999999 auto;min-width:min-content;line-height:1.15;border-radius:18px}html:not([lang=ko],[lang=en]) .menu{flex-wrap:wrap;justify-content:flex-end}/* the plate gives way first, but no word of it breaks */
-html:not([lang=ko],[lang=en]) .card .big{max-width:92vw;text-align:center;text-wrap:balance;line-height:1.12}html[lang=en] .card .big{text-align:center}
-html:not([lang=ko],[lang=en]) :is(.memo,.end .big,.end p,.title h1){text-wrap:balance}html:not([lang=ko],[lang=en]) .log{text-wrap:pretty}html:not([lang=ko],[lang=en]) .log div{grid-template-columns:76px 1fr}html:not([lang=ko],[lang=en]) .sell .buy{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}html:not([lang=ko],[lang=en]) .sell .buy b{margin-left:0}
-html:not([lang=ko],[lang=en]) .flip{justify-items:center}html:not([lang=ko],[lang=en]) .close{max-width:92vw}html:not([lang=ko],[lang=en]) .picks button{text-wrap:balance}
-html[lang=th] :is(.hot span,.item span,.picks button,.sell .buy,.sell .ad,.card .big,.windlab,.top .plate,.title h1){line-height:1.4}html[lang=th] :is(.plate,.menu button,.name){letter-spacing:0}
-@media(max-height:520px){html:not([lang=ko],[lang=en]) .end{line-height:1.6}html:not([lang=ko],[lang=en]) .end .big{font-size:clamp(34px,12vh,60px)}}@media(max-height:620px) and (max-width:400px){html:not([lang=ko],[lang=en]) .end{line-height:1.6}html:not([lang=ko],[lang=en]) .end .big{font-size:36px}}
-@media(max-width:720px){:where(html:not([lang=ko],[lang=en])) .menu button{padding-left:7px;padding-right:7px}html:not([lang=ko],[lang=en]) .item span{max-width:calc(50vw - 34px)}/* beside the arrow back */}
-@media(max-width:374px){html:not([lang=ko],[lang=en]) .item span{font-size:15px}html:is([lang=pt-BR],[lang=id]) .title .globe span{display:none}}/* these two names are long: they would lie on the button on the left */
-@media(max-height:340px){html[lang=en] .carry{font-size:14px}}/* the lowest phones: it would lie on the words under the button in the middle */
-
-.sheet{position:fixed;inset:0 0 var(--safe);z-index:5;display:grid;place-items:center;padding:calc(16px + var(--st)) 16px 16px;background:rgba(8,6,5,.78);animation:come .25s}
-/* a longer text takes a second line, a name beside it stays */
-html:not([lang=ko],[lang=en]) :is(.story span,.story b,.buy,header p){text-wrap:balance}html:not([lang=ko],[lang=en]) .story span{white-space:normal;text-align:right;flex:0 1 auto}@media (min-aspect-ratio:1/1){html:not([lang=ko],[lang=en]) .story span{text-align:left}}html:not([lang=ko],[lang=en]) .story b{flex:1 1 auto}html:not([lang=ko],[lang=en]) .more{flex-wrap:wrap}
-html[lang=th] :is(.story b,.story small,.story span,.buy,header p){line-height:1.45}
-@media (max-width:340px){html:not([lang=ko],[lang=en]) .more{font-size:14px;gap:6px}}@media (max-height:660px) and (max-aspect-ratio:1/1){html:not([lang=ko],[lang=en]) .story b{font-size:24px}}
-@media (max-height:560px) and (min-aspect-ratio:1/1){html:not([lang=ko],[lang=en]) .story b{font-size:22px}html:not([lang=ko],[lang=en]) .story small{font-size:13px}html:not([lang=ko],[lang=en]) .story span{font-size:14px}html:not([lang=ko],[lang=en]) .more{flex-direction:column;gap:0;font-size:0}html:not([lang=ko],[lang=en]) .more *{font-size:14px;padding:3px 0}.more *{white-space:nowrap}}/* one above the other, without the dot */
-@media (max-width:700px){html:not([lang=ko],[lang=en]) .lang span{display:none}}
-@media (max-width:600px){.lang span{display:none}.lang svg{width:1.45em;height:1.45em}}
-html:is([lang=ja],[lang=zh-Hant]) .story span{word-break:keep-all}html[lang=ja] :is(.story small,.policy){word-break:auto-phrase}
-/* what does not fit (src/home.js measures it) */
-.low .story small{display:none}
-@media (max-aspect-ratio:1/1){body.tiny{gap:8px;padding-top:calc(10px + var(--st))}.tiny h1{font-size:34px}body.tiny main{gap:8px;grid-auto-rows:minmax(56px,1fr)}body.tiny .lang{top:calc(3px + var(--st))}body.tiny header p{font-size:15px}body.tiny .buy{font-size:18px}body.tiny .more button{padding:6px 0}body.tiny .policy{padding:5px 14px 7px}}
-body.tiny .story div{bottom:8px}html body.tiny .story b{font-size:19px}html body.tiny .story span{font-size:14px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>August</title>
+<style>*{margin:0}body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#0d0a0a;color:#f4ead4;font:17px/1.6 system-ui,sans-serif;text-align:center;word-break:keep-all}h1{font-size:28px}p{color:#d6c8a6}a{color:#e9c98a}</style>
 </head>
 <body>
-<header><h1>August</h1><p></p></header>
-<main></main>
-<footer></footer>
-<script src="home.js?v=7c799651"></script>
+<h1>August</h1>
+<p>웹 버전은 현재 운영하지 않습니다.</p>
+<p lang="en">The web version is currently closed.</p>
+<p><a href="/august/support.html">지원 / Support</a> · <a href="/august/privacy.html">개인정보처리방침 / Privacy</a></p>
 </body>
 </html>
